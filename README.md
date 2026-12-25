@@ -40,7 +40,8 @@ first time than allowed: 5 for the chatbot, because a language model does not an
 
 ## What the red cubes mean
 
-A red cube is a question, not a verdict. Each of the six was read by hand ([all six](docs/results.md)):
+A red cube is a question, not a verdict. An AI assistant read the six answers and traced each cause
+([all six](docs/results.md)):
 
 - **Four are real gaps.** The chatbot left a programme out of a list (twice), did not find the months of the
   dormitory, and counted 2 campuses where 5 are expected.
@@ -58,8 +59,8 @@ Earlier runs showed three more ways to be misled:
 3. **The tests had expired.** Five cases are about working days that "have not happened yet", and by December most
    of them had. In CI the container therefore runs with the clock of the day the cases were recorded.
 
-In September a [second look at 30 cases](human-eval-spotcheck.md) agreed with the evaluators in 27. That second look
-was done by an AI assistant, not by a person, so it does not replace human labels.
+In September a [second look at 30 cases](human-eval-spotcheck.md) agreed with the evaluators in 27. That was done by an
+AI assistant too. Neither review replaces labels from a person.
 
 ## Design
 
