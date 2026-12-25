@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="One cube per test case. ATA RAG: 102 of 102 as expected. Internship Report Reviewer: 48 of 50 as expected, two red cubes stand out." font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><style>.pulse{animation:pulse 3.2s linear infinite}@keyframes pulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.blink{animation:blink 2.4s ease-in-out infinite alternate}@keyframes blink{from{opacity:.3}to{opacity:1}}.hover{animation:hover 3s ease-in-out infinite alternate}@keyframes hover{from{transform:translateY(3px)}to{transform:translateY(-6px)}}.wave{animation:wave 6s ease-in-out infinite}@keyframes wave{0%,12%,100%{transform:translateY(0)}6%{transform:translateY(-11px)}}@media (prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}</style>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#111a30"/><stop offset="1" stop-color="#0d1117"/></linearGradient><clipPath id="frame"><rect width="1200" height="440" rx="18"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="1200" height="440" fill="url(#sky)"/>
+<path d="M-74 -173.6L-750 398.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M18 -157.6L-658 414.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 -141.6L-566 430.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M202 -125.6L-474 446.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M294 -109.6L-382 462.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M386 -93.6L-290 478.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478 -77.6L-198 494.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M570 -61.6L-106 510.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M662 -45.6L-14 526.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M754 -29.6L78 542.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M846 -13.6L170 558.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M938 2.4L262 574.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1030 18.4L354 590.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1122 34.4L446 606.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1214 50.4L538 622.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1306 66.4L630 638.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1398 82.4L722 654.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1490 98.4L814 670.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1582 114.4L906 686.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1674 130.4L998 702.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1766 146.4L1090 718.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1858 162.4L1182 734.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1950 178.4L1274 750.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-74 -173.6L1950 178.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-126 -129.6L1898 222.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-178 -85.6L1846 266.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-230 -41.6L1794 310.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-282 2.4L1742 354.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-334 46.4L1690 398.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-386 90.4L1638 442.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-438 134.4L1586 486.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-490 178.4L1534 530.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-542 222.4L1482 574.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-594 266.4L1430 618.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-646 310.4L1378 662.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-698 354.4L1326 706.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-750 398.4L1274 750.4" fill="none" stroke="#1d2946" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<defs><g id="pass"><polygon points="0,-19.4 23.0,-15.4 8.4,-3.0 -14.6,-7.0" fill="#7fe0a0"/><polygon points="23.0,-15.4 8.4,-3.0 8.4,16.3 23.0,4.0" fill="#1f8a44"/><polygon points="-14.6,-7.0 8.4,-3.0 8.4,16.3 -14.6,12.3" fill="#2fb85f"/></g><g id="miss"><polygon points="0,-19.4 23.0,-15.4 8.4,-3.0 -14.6,-7.0" fill="#ffb1ad"/><polygon points="23.0,-15.4 8.4,-3.0 8.4,16.3 23.0,4.0" fill="#b3352e"/><polygon points="-14.6,-7.0 8.4,-3.0 8.4,16.3 -14.6,12.3" fill="#e5534b"/></g></defs>
+<polygon points="159.0,119.0 734.0,219.0 596.7,335.2 21.7,235.2" fill="#24335a"/><polygon points="734.0,219.0 596.7,335.2 596.7,352.8 734.0,236.6" fill="#131d37"/><polygon points="21.7,235.2 596.7,335.2 596.7,352.8 21.7,252.8" fill="#1a2646"/>
+<g class="wave" style="animation-delay:-6.00s"><use href="#pass" x="167.0" y="131.0"/></g>
+<g class="wave" style="animation-delay:-5.84s"><use href="#pass" x="199.2" y="136.6"/></g>
+<g class="wave" style="animation-delay:-5.68s"><use href="#pass" x="231.4" y="142.2"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="263.6" y="147.8"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="295.8" y="153.4"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="328.0" y="159.0"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="360.2" y="164.6"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="392.4" y="170.2"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="424.6" y="175.8"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="456.8" y="181.4"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="489.0" y="187.0"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="521.2" y="192.6"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="553.4" y="198.2"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="585.6" y="203.8"/></g>
+<g class="wave" style="animation-delay:-3.76s"><use href="#pass" x="617.8" y="209.4"/></g>
+<g class="wave" style="animation-delay:-3.60s"><use href="#pass" x="650.0" y="215.0"/></g>
+<g class="wave" style="animation-delay:-3.44s"><use href="#pass" x="682.2" y="220.6"/></g>
+<g class="wave" style="animation-delay:-5.84s"><use href="#pass" x="146.7" y="148.2"/></g>
+<g class="wave" style="animation-delay:-5.68s"><use href="#pass" x="178.9" y="153.8"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="211.1" y="159.4"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="243.3" y="165.0"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="275.5" y="170.6"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="307.7" y="176.2"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="339.9" y="181.8"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="372.1" y="187.4"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="404.3" y="193.0"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="436.5" y="198.6"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="468.7" y="204.2"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="500.9" y="209.8"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="533.1" y="215.4"/></g>
+<g class="wave" style="animation-delay:-3.76s"><use href="#pass" x="565.3" y="221.0"/></g>
+<g class="wave" style="animation-delay:-3.60s"><use href="#pass" x="597.5" y="226.6"/></g>
+<g class="wave" style="animation-delay:-3.44s"><use href="#pass" x="629.7" y="232.2"/></g>
+<g class="wave" style="animation-delay:-3.28s"><use href="#pass" x="661.9" y="237.8"/></g>
+<g class="wave" style="animation-delay:-5.68s"><use href="#pass" x="126.4" y="165.3"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="158.6" y="170.9"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="190.8" y="176.5"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="223.0" y="182.1"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="255.2" y="187.7"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="287.4" y="193.3"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="319.6" y="198.9"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="351.8" y="204.5"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="384.0" y="210.1"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="416.2" y="215.7"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="448.4" y="221.3"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="480.6" y="226.9"/></g>
+<g class="wave" style="animation-delay:-3.76s"><use href="#pass" x="512.8" y="232.5"/></g>
+<g class="wave" style="animation-delay:-3.60s"><use href="#pass" x="545.0" y="238.1"/></g>
+<g class="wave" style="animation-delay:-3.44s"><use href="#pass" x="577.2" y="243.7"/></g>
+<g class="wave" style="animation-delay:-3.28s"><use href="#pass" x="609.4" y="249.3"/></g>
+<g class="wave" style="animation-delay:-3.12s"><use href="#pass" x="641.6" y="254.9"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="106.2" y="182.5"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="138.4" y="188.1"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="170.6" y="193.7"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="202.8" y="199.3"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="235.0" y="204.9"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="267.2" y="210.5"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="299.4" y="216.1"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="331.6" y="221.7"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="363.8" y="227.3"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="396.0" y="232.9"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="428.2" y="238.5"/></g>
+<g class="wave" style="animation-delay:-3.76s"><use href="#pass" x="460.4" y="244.1"/></g>
+<g class="wave" style="animation-delay:-3.60s"><use href="#pass" x="492.6" y="249.7"/></g>
+<g class="wave" style="animation-delay:-3.44s"><use href="#pass" x="524.8" y="255.3"/></g>
+<g class="wave" style="animation-delay:-3.28s"><use href="#pass" x="557.0" y="260.9"/></g>
+<g class="wave" style="animation-delay:-3.12s"><use href="#pass" x="589.2" y="266.5"/></g>
+<g class="wave" style="animation-delay:-2.96s"><use href="#pass" x="621.4" y="272.1"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="85.9" y="199.6"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="118.1" y="205.2"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="150.3" y="210.8"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="182.5" y="216.4"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="214.7" y="222.0"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="246.9" y="227.6"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="279.1" y="233.2"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="311.3" y="238.8"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="343.5" y="244.4"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="375.7" y="250.0"/></g>
+<g class="wave" style="animation-delay:-3.76s"><use href="#pass" x="407.9" y="255.6"/></g>
+<g class="wave" style="animation-delay:-3.60s"><use href="#pass" x="440.1" y="261.2"/></g>
+<g class="wave" style="animation-delay:-3.44s"><use href="#pass" x="472.3" y="266.8"/></g>
+<g class="wave" style="animation-delay:-3.28s"><use href="#pass" x="504.5" y="272.4"/></g>
+<g class="wave" style="animation-delay:-3.12s"><use href="#pass" x="536.7" y="278.0"/></g>
+<g class="wave" style="animation-delay:-2.96s"><use href="#pass" x="568.9" y="283.6"/></g>
+<g class="wave" style="animation-delay:-2.80s"><use href="#pass" x="601.1" y="289.2"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="65.6" y="216.8"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="97.8" y="222.4"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="130.0" y="228.0"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="162.2" y="233.6"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="194.4" y="239.2"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="226.6" y="244.8"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="258.8" y="250.4"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="291.0" y="256.0"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="323.2" y="261.6"/></g>
+<g class="wave" style="animation-delay:-3.76s"><use href="#pass" x="355.4" y="267.2"/></g>
+<g class="wave" style="animation-delay:-3.60s"><use href="#pass" x="387.6" y="272.8"/></g>
+<g class="wave" style="animation-delay:-3.44s"><use href="#pass" x="419.8" y="278.4"/></g>
+<g class="wave" style="animation-delay:-3.28s"><use href="#pass" x="452.0" y="284.0"/></g>
+<g class="wave" style="animation-delay:-3.12s"><use href="#pass" x="484.2" y="289.6"/></g>
+<g class="wave" style="animation-delay:-2.96s"><use href="#pass" x="516.4" y="295.2"/></g>
+<g class="wave" style="animation-delay:-2.80s"><use href="#pass" x="548.6" y="300.8"/></g>
+<g class="wave" style="animation-delay:-2.64s"><use href="#pass" x="580.8" y="306.4"/></g>
+<text x="450.7" y="86.6" font-size="22" font-weight="700" fill="#f0f4ff" text-anchor="middle">ATA RAG</text><text x="450.7" y="108.6" font-size="17" fill="#a3b1cc" text-anchor="middle">102 of 102 as expected</text>
+<polygon points="793.9,238.7 1143.5,299.5 1026.5,398.5 676.9,337.7" fill="#24335a"/><polygon points="1143.5,299.5 1026.5,398.5 1026.5,416.1 1143.5,317.1" fill="#131d37"/><polygon points="676.9,337.7 1026.5,398.5 1026.5,416.1 676.9,355.3" fill="#1a2646"/>
+<g class="wave" style="animation-delay:-6.00s"><use href="#pass" x="801.9" y="250.7"/></g>
+<g class="wave" style="animation-delay:-5.84s"><use href="#pass" x="834.1" y="256.3"/></g>
+<g class="wave" style="animation-delay:-5.68s"><use href="#pass" x="866.3" y="261.9"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="898.5" y="267.5"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="930.7" y="273.1"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="962.9" y="278.7"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="995.1" y="284.3"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="1027.3" y="289.9"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="1059.5" y="295.5"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="1091.7" y="301.1"/></g>
+<g class="wave" style="animation-delay:-5.84s"><use href="#pass" x="781.6" y="267.9"/></g>
+<g class="wave" style="animation-delay:-5.68s"><use href="#pass" x="813.8" y="273.5"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="846.0" y="279.1"/></g>
+<g class="hover" style="animation-delay:-5.36s"><use href="#miss" x="878.2" y="245.1"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="910.4" y="290.3"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="942.6" y="295.9"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="974.8" y="301.5"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="1007.0" y="307.1"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="1039.2" y="312.7"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="1071.4" y="318.3"/></g>
+<g class="wave" style="animation-delay:-5.68s"><use href="#pass" x="761.3" y="285.0"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="793.5" y="290.6"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="825.7" y="296.2"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="857.9" y="301.8"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="890.1" y="307.4"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="922.3" y="313.0"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="954.5" y="318.6"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="986.7" y="324.2"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="1018.9" y="329.8"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="1051.1" y="335.4"/></g>
+<g class="wave" style="animation-delay:-5.52s"><use href="#pass" x="741.1" y="302.2"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="773.3" y="307.8"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="805.5" y="313.4"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="837.7" y="319.0"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="869.9" y="324.6"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="902.1" y="330.2"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="934.3" y="335.8"/></g>
+<g class="hover" style="animation-delay:-4.40s"><use href="#miss" x="966.5" y="301.8"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="998.7" y="347.0"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="1030.9" y="352.6"/></g>
+<g class="wave" style="animation-delay:-5.36s"><use href="#pass" x="720.8" y="319.3"/></g>
+<g class="wave" style="animation-delay:-5.20s"><use href="#pass" x="753.0" y="324.9"/></g>
+<g class="wave" style="animation-delay:-5.04s"><use href="#pass" x="785.2" y="330.5"/></g>
+<g class="wave" style="animation-delay:-4.88s"><use href="#pass" x="817.4" y="336.1"/></g>
+<g class="wave" style="animation-delay:-4.72s"><use href="#pass" x="849.6" y="341.7"/></g>
+<g class="wave" style="animation-delay:-4.56s"><use href="#pass" x="881.8" y="347.3"/></g>
+<g class="wave" style="animation-delay:-4.40s"><use href="#pass" x="914.0" y="352.9"/></g>
+<g class="wave" style="animation-delay:-4.24s"><use href="#pass" x="946.2" y="358.5"/></g>
+<g class="wave" style="animation-delay:-4.08s"><use href="#pass" x="978.4" y="364.1"/></g>
+<g class="wave" style="animation-delay:-3.92s"><use href="#pass" x="1010.6" y="369.7"/></g>
+<text x="972.9" y="186.7" font-size="22" font-weight="700" fill="#f0f4ff" text-anchor="middle">Internship Report Reviewer</text><text x="972.9" y="208.7" font-size="17" fill="#a3b1cc" text-anchor="middle">48 of 50 as expected</text>
+</g>
+</svg>
