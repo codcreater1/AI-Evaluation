@@ -128,6 +128,9 @@ jobs:
   evaluate-internship-coordinator:
     needs: test
     runs-on: ubuntu-latest
+    env:
+      # The day internship-coordinator/v4 was recorded; change it with the dataset.
+      DATASET_DATE: "2026-09-20"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -144,8 +147,34 @@ jobs:
             -f internship-report-reviewer/backend/Dockerfile \
             internship-report-reviewer/backend
 
+      # The dataset was recorded on this day, and some of its cases are about
+      # attendance days that "have not happened yet". Against today's clock
+      # those days pass and correct answers start to count as failures, so the
+      # container gets the clock of the recording. Only this throwaway copy is
+      # changed, not the system itself.
+      - name: Add a fixed clock to the container
+        run: |
+          docker build -t ic-ci-instance-dated - <<'EOF'
+          FROM ic-ci-instance
+          RUN apt-get update \
+            && apt-get install -y --no-install-recommends libfaketime \
+            && rm -rf /var/lib/apt/lists/*
+          EOF
+
       - name: Run it (fresh SQLite corpus, no LLM key needed for the deterministic checks this gate uses)
-        run: docker run -d --name ic-ci-instance -p 8000:8000 ic-ci-instance
+        run: |
+          docker run -d --name ic-ci-instance -p 8000:8000 \
+            -e LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketimeMT.so.1 \
+            -e FAKETIME="@$DATASET_DATE 12:00:00" \
+            -e FAKETIME_DONT_FAKE_MONOTONIC=1 \
+            ic-ci-instance-dated
+
+      # A missing library only prints a warning, so check the clock itself.
+      - name: Check the clock
+        run: |
+          seen=$(docker exec ic-ci-instance python -c "from datetime import date; print(date.today())")
+          echo "The container believes it is $seen."
+          test "$seen" = "$DATASET_DATE"
 
       - name: Wait for /health
         run: |
