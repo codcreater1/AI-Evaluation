@@ -243,6 +243,9 @@ jobs:
     needs: [evaluate-ata-rag, evaluate-internship-coordinator]
     if: always() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    # The repository's default token only reads. This job checks out no code.
+    permissions:
+      pull-requests: write
     steps:
       - uses: actions/download-artifact@v4
         with:
