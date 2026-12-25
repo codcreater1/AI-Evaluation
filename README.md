@@ -44,6 +44,10 @@ Both misses were traced, and neither was a wrong decision by the system:
    from an earlier run came back and was rejected as a copy of itself. In CI the system therefore starts in a
    fresh container for every run.
 
+Three months later the check turned red for a third reason: **the tests had expired.** Five cases are about working
+days that "have not happened yet", and by December most of them had. In CI the container therefore runs with the clock
+of the day the cases were recorded.
+
 The high scores need the same care. In one Turkish answer the language check saw Polish programme names, called
 the answer Polish and passed only because the test case expected exactly that. A
 [second look at 30 cases](human-eval-spotcheck.md) agreed with the evaluators in 27. That second look was done by
