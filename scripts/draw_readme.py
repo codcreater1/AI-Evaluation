@@ -187,12 +187,12 @@ def save(figures: dict[str, Callable[[Theme], str]]) -> None:
             (OUT / f"{name}-{theme}.svg").write_text(draw(colors), encoding="utf-8")
 
 
-# The runs of 2026-09-20 in PROJECT_PLAN.md, section 9: one cube per test case.
+# The run of 2026-12-25 in docs/results.md: one cube per test case, in the order
+# of the dataset. The sets hold the positions of the cases that missed a check.
 SYSTEMS = [
-    ("ATA RAG", "102 of 102 as expected", 17, 6, 0, (-10.6, -2.1)),
-    ("Internship Report Reviewer", "48 of 50 as expected", 10, 5, 2, (3.4, -1.75)),
+    ("ATA RAG", "96 of 102 as expected", 17, 6, {57, 71, 82, 87, 91, 101}, (-10.6, -2.1)),
+    ("Internship Report Reviewer", "50 of 50 as expected", 10, 5, set[int](), (3.4, -1.75)),
 ]
-MISSED = {(3, 1), (7, 3)}
 
 
 def hero(t: Theme) -> str:
@@ -208,7 +208,7 @@ def hero(t: Theme) -> str:
         parts.append(s.box((x0 - 0.4, x1 + 0.2), (y0 - 0.4, y1 + 0.2), (-0.4, 0), t["tile"]))
         for row in range(rows):
             for column in range(columns):
-                bad = missed and (column, row) in MISSED
+                bad = row * columns + column in missed
                 x, y = s.at(x0 + column * 0.7, y0 + row * 0.78, 0.9 if bad else 0.0)
                 delay = round((column + row) * 0.16, 2)
                 look, shape = ("hover", "miss") if bad else ("wave", "pass")
@@ -223,8 +223,8 @@ def hero(t: Theme) -> str:
         "@keyframes wave{0%,12%,100%{transform:translateY(0)}6%{transform:translateY(-11px)}}"
     )
     words = (
-        "One cube per test case. ATA RAG: 102 of 102 as expected. Internship Report Reviewer: "
-        "48 of 50 as expected, two red cubes stand out."
+        "One cube per test case. ATA RAG: 96 of 102 as expected, six red cubes stand out. "
+        "Internship Report Reviewer: 50 of 50 as expected."
     )
     return stage(t, s, 440, parts, words, style)
 
