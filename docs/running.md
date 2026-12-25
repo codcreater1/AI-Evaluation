@@ -105,7 +105,12 @@ state (a SQLite-backed originality corpus that persists across
 submissions — see PROJECT_PLAN.md section 9), **don't run this
 interleaved with someone else's manual testing**, and don't expect to
 reproduce an exact regression demo against it — for that, run locally
-instead:
+instead.
+
+The five `ic-future-dates-*` cases were recorded on 20 September 2026 and are
+about attendance days after that date. Against a system with today's clock,
+pomelo-2 or a local one, they fail because the days have passed. That is
+expected; only CI fixes the clock (section 7).
 
 **Locally, to demo a real change (baseline → modify a policy → see the
 effect):**
@@ -176,7 +181,10 @@ showed `input: null`/`output: undefined` for every case.
   container, fresh per run, and evaluates against that instead of the
   shared pomelo-2 deployment. Never point a CI job at pomelo-2 — see the
   shared-corpus finding in section 5 above; a fresh container per run is
-  the actual fix (`config/internship-coordinator-ci.yaml`).
+  the actual fix (`config/internship-coordinator-ci.yaml`). The container
+  runs with the date the dataset was recorded (`DATASET_DATE` in the
+  workflow, set through libfaketime), because some cases depend on which
+  days are still in the future. A new dataset version needs a new date.
 
 Both jobs compare their run against the last known-good baseline (the most
 recent successful run on `main`, passed between workflow runs as a GitHub
