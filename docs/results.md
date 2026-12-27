@@ -23,6 +23,9 @@ The gate reports 0.9507 for required facts, not 67 / 71 = 0.9437, because it giv
 
 An AI assistant read the answers and traced the causes; no person has labelled them.
 
+The language check for `lang-tr-architecture` and the refusal check were fixed on 27 December. The numbers above are
+from before the fix. The wrong expected language of `lang-tr-master-programmes` is still in the locked dataset.
+
 | Case | What happened | Where the error is |
 |---|---|---|
 | `programmes-master-list` | seven programmes listed, Interior Design missing | answer incomplete |
