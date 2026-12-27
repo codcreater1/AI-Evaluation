@@ -18,7 +18,7 @@ import pytest
 
 from app.core.dataset_manager import DatasetManager
 from app.core.evaluator import build_evaluators
-from app.core.schemas import SystemExecution
+from app.core.schemas import EvaluationCase, SystemExecution
 
 DATASET_ROOT = Path(__file__).resolve().parent.parent / "datasets"
 
@@ -155,3 +155,43 @@ async def test_keyword_requirements_catches_a_missing_required_figure():
 
     assert result.passed is False
     assert result.score is not None and result.score < 1.0
+
+
+async def _score(evaluator: str, checks: dict, answer: str):
+    """Run one evaluator on an answer the live service gave on 2026-12-25 (docs/results.md)."""
+    case = EvaluationCase(id="real-answer", system="ata-rag", input={}, expected_output=checks)
+    execution = SystemExecution(
+        case_id=case.id,
+        system="ata-rag",
+        output={"answer": answer, "answered": True},
+        latency_ms=0.0,
+    )
+    [check] = build_evaluators([evaluator])
+    return await check.evaluate(case, execution)
+
+
+async def test_turkish_capital_i_is_not_the_polish_word_i():
+    # "İnsan".lower() is "i", a combining dot and "nsan": a lone "i" is Polish for "and".
+    answer = "Mimarlık programı 4 yıl sürmektedir ve toplam 240 ECTS kredisindedir; İnsan Mimar unvanı verilir."
+    result = await _score("language_correctness", {"lang": "tr"}, answer)
+    assert result.passed, result.reason
+
+
+async def test_keyword_matches_a_turkish_capital_i():
+    result = await _score(
+        "keyword_requirements", {"contains_all": ["istanbul"]}, "Kampüs İstanbul'da değil."
+    )
+    assert result.passed, result.reason
+
+
+async def test_refusal_with_only_help_you_is_recognised():
+    answer = "I can only help you with questions about studying at Akademia Techniczno-Artystyczna (ATA)."
+    result = await _score("answered_correctness", {"refused": True}, answer)
+    assert result.passed, result.reason
+
+
+async def test_an_offer_to_help_is_not_a_refusal():
+    result = await _score(
+        "answered_correctness", {"refused": True}, "I can help you with the tuition: 2900 EUR."
+    )
+    assert not result.passed
