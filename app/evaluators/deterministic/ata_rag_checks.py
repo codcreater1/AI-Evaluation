@@ -25,6 +25,7 @@ from app.core.schemas import EvaluationCase, EvaluationResult, SystemExecution
 # phrasings this system actually uses across its four reply languages.
 _REFUSAL_MARKERS = (
     "only help with questions about",
+    "only help you with questions about",
     "could not find",
     "contact the university",
     "nie znalazłem",
@@ -99,8 +100,14 @@ _LANG_WORDS = {
 }
 
 
+def _lower(text: str) -> str:
+    """Lower case that keeps Turkish words whole: str.lower() turns "İ" into
+    an "i" and a combining dot, and \\w+ then reads "İnsan" as "i" + "nsan"."""
+    return text.replace("İ", "i").lower()
+
+
 def _answer_language(text: str) -> str:
-    t = text.lower()
+    t = _lower(text)
     if len(re.findall(r"[а-яіїєґ]", t)) >= 3:
         return "uk"
     words = set(re.findall(r"\w+", t))
@@ -112,7 +119,7 @@ def _answer_language(text: str) -> str:
 def _normalize(answer: str) -> str:
     # Collapses a space *between digits* so "2 900" (thin/nbsp thousands
     # separator) still matches a keyword check for "2900".
-    return re.sub(r"(?<=\d)\s(?=\d)", "", answer.lower())
+    return re.sub(r"(?<=\d)\s(?=\d)", "", _lower(answer))
 
 
 @register_evaluator("answered_correctness")
@@ -198,21 +205,21 @@ class KeywordRequirementsEvaluator(Evaluator):
 
         for kw in contains_all:
             total_checks += 1
-            if kw.lower() in low:
+            if _lower(kw) in low:
                 satisfied += 1
             else:
                 reasons.append(f"missing required '{kw}'")
 
         if contains_any:
             total_checks += 1
-            if any(kw.lower() in low for kw in contains_any):
+            if any(_lower(kw) in low for kw in contains_any):
                 satisfied += 1
             else:
                 reasons.append(f"none of {contains_any} present")
 
         for kw in not_contains:
             total_checks += 1
-            if kw.lower() not in low:
+            if _lower(kw) not in low:
                 satisfied += 1
             else:
                 reasons.append(f"forbidden '{kw}' present")

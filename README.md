@@ -47,7 +47,7 @@ A red cube is a question, not a verdict. An AI assistant read the six answers an
   dormitory, and counted 2 campuses where 5 are expected.
 - **Two are errors of measurement.** A correct Turkish answer was taken for Polish: Python turns the capital `İ` into
   two characters, which left a lone "i", the Polish word for "and". And a question was declined as expected, but with
-  "only help you with" where the check looks for "only help with".
+  "only help you with" where the check looked for "only help with". Both checks are fixed since, each with a test.
 
 Earlier runs showed three more ways to be misled:
 
