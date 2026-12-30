@@ -38,7 +38,33 @@ from before the fix. The wrong expected language of `lang-tr-master-programmes` 
 The expected facts were recorded in September. They were not compared with the university's website again, so a miss
 can also mean that the page has changed.
 
-## What this run does not show
+## 27 December: the same facts in other words
+
+The [next run](https://github.com/codcreater1/AI-Evaluation/actions/runs/52147748010) reported 93 of 102, and required
+facts fell from 0.9507 to 0.9131. That looked like a chatbot getting worse. An AI assistant compared the stored
+answers of both days: 68 of the 102 were worded differently, and all four new misses gave the same information.
+
+| Case | 25 December | 27 December | Fixed in the check |
+|---|---|---|---|
+| `tuition-architecture-pricing-status` | "3600 EUR" | "3,600 EUR" | yes |
+| `scholarships-deadline` | "15 October" | "October 15" | yes |
+| `housing-dormitory-location` | "please contact the university offices" | "not currently available in the university's provided records" | yes |
+| `programmes-architecture-degree` | "Architectural Engineer" | "Inżynier architekt (Architect Engineer" | no, the case accepts one translation only |
+
+`lang-tr-architecture` failed again, for a new reason: the short Turkish answer had no word from the word list.
+
+With the corrected checks, the same stored answers give:
+
+| | 25 December | 27 December |
+|---|---|---|
+| every check that applies | 98 of 102 | 97 of 102 |
+| required facts, score of the gate | 0.9507 | 0.9366 |
+
+The gate had stayed green, because four new misses are within its tolerance and the fixed minimum was 0.85. A real
+decline in small steps would have passed the same way, so the minimums are higher now: 0.90 for required facts and
+0.95 for answered or declined.
+
+## What the run of 25 December does not show
 
 78 of the 102 chatbot answers came from its cache. Four runs on this day gave the same scores for that reason, and
 they count as one measurement, not as four.

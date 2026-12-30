@@ -35,8 +35,9 @@ real service and compares the scores with the last good run.
 A case counts only when it passes every check that applies to it. The chatbot runs as deployed. The reviewer ran as
 deployed in September and in a fresh container in December, so its two numbers are not a before and after.
 
-A run fails when a score drops below its minimum of 0.90 (0.85 for required facts), or when more cases fail for the
-first time than allowed: 5 for the chatbot, because a language model does not answer the same way every time.
+A run fails when a score drops below its fixed minimum (0.90, and 0.95 for answered or declined by the chatbot), or
+when more cases fail for the first time than allowed: 5 for the chatbot, because a language model does not answer the
+same way every time.
 
 ## What the red cubes mean
 
@@ -49,7 +50,7 @@ A red cube is a question, not a verdict. An AI assistant read the six answers an
   two characters, which left a lone "i", the Polish word for "and". And a question was declined as expected, but with
   "only help you with" where the check looked for "only help with". Both checks are fixed since, each with a test.
 
-Earlier runs showed three more ways to be misled:
+Other runs showed four more ways to be misled:
 
 1. **A timeout was scored as a wrong answer.** The server returned a 504, and the evaluators counted the missing
    answer as an error of judgement. Availability and quality need separate numbers.
@@ -58,6 +59,8 @@ Earlier runs showed three more ways to be misled:
    fresh container for every run.
 3. **The tests had expired.** Five cases are about working days that "have not happened yet", and by December most
    of them had. In CI the container therefore runs with the clock of the day the cases were recorded.
+4. **The same fact looked like a missing one.** The chatbot wrote "3,600" instead of "3600" and "October 15" instead
+   of "15 October", and the score fell. The checks now treat these as equal ([27 December](docs/results.md#27-december-the-same-facts-in-other-words)).
 
 In September a [second look at 30 cases](human-eval-spotcheck.md) agreed with the evaluators in 27. That was done by an
 AI assistant too. Neither review replaces labels from a person.
