@@ -158,7 +158,7 @@ async def test_keyword_requirements_catches_a_missing_required_figure():
 
 
 async def _score(evaluator: str, checks: dict, answer: str):
-    """Run one evaluator on an answer the live service gave on 2026-12-25 (docs/results.md)."""
+    """Run one evaluator on an answer, most of them given by the live service in December 2026."""
     case = EvaluationCase(id="real-answer", system="ata-rag", input={}, expected_output=checks)
     execution = SystemExecution(
         case_id=case.id,
@@ -195,3 +195,58 @@ async def test_an_offer_to_help_is_not_a_refusal():
         "answered_correctness", {"refused": True}, "I can help you with the tuition: 2900 EUR."
     )
     assert not result.passed
+
+
+@pytest.mark.parametrize(
+    ("keyword", "answer"),
+    [
+        ("3600", "**EU citizens:** 3,600 EUR per year (or 1,900 EUR per semester)"),
+        ("3600", "AB vatandaşları: yılda 3.600 EUR"),
+        ("15 october", "Applications must be submitted by **October 15** (or by **March 15**)."),
+        ("15 october", "The deadline is October 15th, 2026."),
+    ],
+)
+async def test_the_same_fact_in_another_format_counts(keyword, answer):
+    result = await _score("keyword_requirements", {"contains_all": [keyword]}, answer)
+    assert result.passed, result.reason
+
+
+@pytest.mark.parametrize(
+    ("keyword", "answer"),
+    [
+        ("3600", "The fee is 3,650 EUR per year."),
+        ("3600", "The fee is 36,00 EUR."),
+        ("15 october", "The deadline is October 5."),
+        ("20 october", "By 15 October 20 places were left."),
+        ("15 october", "The office opens in October 2015."),
+    ],
+)
+async def test_another_number_or_date_does_not_count(keyword, answer):
+    result = await _score("keyword_requirements", {"contains_all": [keyword]}, answer)
+    assert not result.passed
+
+
+async def test_saying_that_the_records_lack_it_is_a_refusal():
+    answer = (
+        "If you are looking for specific details about the location of the student dormitory, that exact "
+        "information is not currently available in the university's provided records."
+    )
+    result = await _score("answered_correctness", {"refused": True}, answer)
+    assert result.passed, result.reason
+
+
+async def test_an_invented_address_is_not_a_refusal():
+    answer = "The dormitory is at 12 Example Street. Rooms are not available in summer."
+    result = await _score("answered_correctness", {"refused": True}, answer)
+    assert not result.passed
+
+
+async def test_short_turkish_answer_without_function_words():
+    answer = "Mimarlık programı (Mimarlık, İnşaat mimar unvanı) 4 yıl sürmekte olup 240 ECTS kredisine sahiptir."
+    result = await _score("language_correctness", {"lang": "tr"}, answer)
+    assert result.passed, result.reason
+
+
+async def test_short_answer_with_a_polish_name_stays_english():
+    result = await _score("language_correctness", {"lang": "en"}, "2 campuses: Warszawa, Wrocław.")
+    assert result.passed, result.reason
