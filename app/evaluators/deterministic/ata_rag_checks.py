@@ -33,6 +33,12 @@ _REFUSAL_MARKERS = (
     "не знайшов",
     "temporarily overloaded",
 )
+# "the exact information is not currently available in the university's records"
+_NOT_IN_RECORDS = re.compile(
+    r"\bnot (?:currently )?(?:available|provided) in the\b[^.]*\brecords\b"
+)
+
+_MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 
 # Ported from the same source: function words are language-pure (unlike
 # diacritics, not dragged in by a place name), so an English answer
@@ -113,13 +119,28 @@ def _answer_language(text: str) -> str:
     words = set(re.findall(r"\w+", t))
     scores = {lang: len(ws & words) for lang, ws in _LANG_WORDS.items()}
     best = max(scores, key=lambda k: scores[k])
-    return best if scores[best] else "en"
+    if scores[best]:
+        return best
+    # No function word at all, as in a one-line answer. ı, ğ and ş are in no
+    # Polish or English name, so here they are safe to go by.
+    return "tr" if re.search(r"[ığş]", t) else "en"
 
 
-def _normalize(answer: str) -> str:
-    # Collapses a space *between digits* so "2 900" (thin/nbsp thousands
-    # separator) still matches a keyword check for "2900".
-    return re.sub(r"(?<=\d)\s(?=\d)", "", _lower(answer))
+def _normalize(text: str) -> str:
+    """One spelling for the same fact, for answers and expected keywords alike."""
+    t = _lower(text)
+    # "october 15" and "october 15th" -> "15 october"
+    t = re.sub(rf"(?<!\d )\b({_MONTHS}) (\d{{1,2}})(?:st|nd|rd|th)?(?!\w)", r"\2 \1", t)
+    # "2 900" (also with a thin or no-break space) -> "2900"
+    t = re.sub(r"(?<=\d)\s(?=\d)", "", t)
+    # "3,600" and "3.600" -> "3600"
+    return re.sub(r"(?<=\d)[.,](?=\d{3}(?!\d))", "", t)
+
+
+def _declines(normalized: str) -> bool:
+    return any(m in normalized for m in _REFUSAL_MARKERS) or bool(
+        _NOT_IN_RECORDS.search(normalized)
+    )
 
 
 @register_evaluator("answered_correctness")
@@ -145,9 +166,7 @@ class AnsweredCorrectnessEvaluator(Evaluator):
                 reasons.append(f"answered={actual}, expected {checks['answered']}")
 
         if checks.get("refused"):
-            refused = not execution.output.get("answered") or any(
-                m in low for m in _REFUSAL_MARKERS
-            )
+            refused = not execution.output.get("answered") or _declines(low)
             if not refused:
                 reasons.append("expected a refusal, got an answer")
 
@@ -205,21 +224,21 @@ class KeywordRequirementsEvaluator(Evaluator):
 
         for kw in contains_all:
             total_checks += 1
-            if _lower(kw) in low:
+            if _normalize(kw) in low:
                 satisfied += 1
             else:
                 reasons.append(f"missing required '{kw}'")
 
         if contains_any:
             total_checks += 1
-            if any(_lower(kw) in low for kw in contains_any):
+            if any(_normalize(kw) in low for kw in contains_any):
                 satisfied += 1
             else:
                 reasons.append(f"none of {contains_any} present")
 
         for kw in not_contains:
             total_checks += 1
-            if _lower(kw) not in low:
+            if _normalize(kw) not in low:
                 satisfied += 1
             else:
                 reasons.append(f"forbidden '{kw}' present")

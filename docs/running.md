@@ -84,8 +84,8 @@ like:
 {"id": "...", "aggregate_scores": {"answered_correctness": 1.0, "language_correctness": 1.0, "keyword_requirements": 1.0}}
 ```
 
-Thresholds (`config/example.yaml`): `answered_correctness ≥ 0.90`,
-`language_correctness ≥ 0.90`, `keyword_requirements ≥ 0.85`. Takes ~6
+Thresholds (`config/example.yaml`): `answered_correctness ≥ 0.95`,
+`language_correctness ≥ 0.90`, `keyword_requirements ≥ 0.90`. Takes ~6
 minutes — ATA RAG rate-limits at 20 requests/60s, so `concurrency: 1` plus
 the adapter's built-in request pacing (`app/adapters/ata_rag.py`) is
 deliberate; raising concurrency will just get you 429s.
