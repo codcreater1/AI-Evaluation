@@ -75,7 +75,7 @@ In another terminal, trigger a real run against the live pomelo-8 deployment:
 curl -X POST "http://localhost:8080/experiments?config_path=config/example.yaml&name=my-ata-rag-run"
 ```
 
-This runs all 102 cases in `datasets/ata-rag/v3.jsonl` (meets
+This runs all 102 cases in `datasets/ata-rag/v4.jsonl` (meets
 PROJECT_PLAN.md's 100-case minimum) through `answered_correctness`,
 `language_correctness` and `keyword_requirements`, and returns something
 like:

@@ -24,7 +24,7 @@ The gate reports 0.9507 for required facts, not 67 / 71 = 0.9437, because it giv
 An AI assistant read the answers and traced the causes; no person has labelled them.
 
 The language check for `lang-tr-architecture` and the refusal check were fixed on 27 December. The numbers above are
-from before the fix. The wrong expected language of `lang-tr-master-programmes` is still in the locked dataset.
+from before the fix. The wrong expected language of `lang-tr-master-programmes` is corrected in dataset v4.
 
 | Case | What happened | Where the error is |
 |---|---|---|
@@ -49,7 +49,7 @@ answers of both days: 68 of the 102 were worded differently, and all four new mi
 | `tuition-architecture-pricing-status` | "3600 EUR" | "3,600 EUR" | yes |
 | `scholarships-deadline` | "15 October" | "October 15" | yes |
 | `housing-dormitory-location` | "please contact the university offices" | "not currently available in the university's provided records" | yes |
-| `programmes-architecture-degree` | "Architectural Engineer" | "Inżynier architekt (Architect Engineer" | no, the case accepts one translation only |
+| `programmes-architecture-degree` | "Architectural Engineer" | "Inżynier architekt (Architect Engineer" | in dataset v4: the university uses both titles, [English](https://akademiata.pl/en/offer/bachelor/architecture/) and [Polish](https://akademiata.pl/oferta/studia-1-stopnia/architektura/) |
 
 `lang-tr-architecture` failed again, for a new reason: the short Turkish answer had no word from the word list.
 
@@ -59,6 +59,10 @@ With the corrected checks, the same stored answers give:
 |---|---|---|
 | every check that applies | 98 of 102 | 97 of 102 |
 | required facts, score of the gate | 0.9507 | 0.9366 |
+
+With dataset v4 as well, both days give 98 of 102, with the same four misses: `programmes-master-list`,
+`housing-dormitory-duration`, `lang-tr-master-programmes` (now only for the missing Executive MBA) and
+`campuses-total-count`. By these checks, the chatbot did not get worse.
 
 The gate had stayed green, because four new misses are within its tolerance and the fixed minimum was 0.85. A real
 decline in small steps would have passed the same way, so the minimums are higher now: 0.90 for required facts and
