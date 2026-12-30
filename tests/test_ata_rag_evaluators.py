@@ -250,3 +250,16 @@ async def test_short_turkish_answer_without_function_words():
 async def test_short_answer_with_a_polish_name_stays_english():
     result = await _score("language_correctness", {"lang": "en"}, "2 campuses: Warszawa, Wrocław.")
     assert result.passed, result.reason
+
+
+def test_v4_changes_two_expectations_and_no_question():
+    manager = DatasetManager(DATASET_ROOT)
+    old, new = (manager.load("ata-rag", version) for version in ("v3", "v4"))
+    assert [(c.id, c.input) for c in old] == [(c.id, c.input) for c in new]
+    changed = {
+        b.id for a, b in zip(old, new, strict=True) if a.expected_output != b.expected_output
+    }
+    assert changed == {
+        "ata-rag-programmes-architecture-degree",
+        "ata-rag-lang-tr-master-programmes",
+    }
