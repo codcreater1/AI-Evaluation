@@ -20,13 +20,16 @@ evaluators:
   # - groundedness
   # - citation_accuracy
 
+# The gate compares a run only with the last good one, so several small drops in
+# a row can each pass. These fixed minimums are what stops that: they sit a few
+# cases below the scores of 27 December 2026 (1.00, 0.96, 0.94).
 thresholds:
   answered_correctness:
-    minimum: 0.90
+    minimum: 0.95
   language_correctness:
     minimum: 0.90
   keyword_requirements:
-    minimum: 0.85   # ata-rag's own harness gates at 0.90 pass RATE; this is per-case score
+    minimum: 0.90   # per-case score; ata-rag's own harness gates at 0.90 pass RATE
 
 # ata-rag is an LLM system: the same question can pass one run and fail the
 # next with no code change at all. Real evidence, CI run #15 vs its baseline
