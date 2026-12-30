@@ -62,7 +62,7 @@ With the corrected checks, the same stored answers give:
 
 With dataset v4 as well, both days give 98 of 102, with the same four misses: `programmes-master-list`,
 `housing-dormitory-duration`, `lang-tr-master-programmes` (now only for the missing Executive MBA) and
-`campuses-total-count`. The chatbot had not changed.
+`campuses-total-count`. By these checks, the chatbot did not get worse.
 
 The gate had stayed green, because four new misses are within its tolerance and the fixed minimum was 0.85. A real
 decline in small steps would have passed the same way, so the minimums are higher now: 0.90 for required facts and
